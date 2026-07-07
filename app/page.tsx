@@ -64,8 +64,8 @@ const t = {
     heroTitle: "Your Next Move Starts Here",
     heroText:
       "Buy, sell, or explore your options with a trusted real estate team and preferred lending support by your side.",
-    buyerButton: "I’m Buying",
-    sellerButton: "I’m Selling",
+    buyerButton: "I'm Buying",
+    sellerButton: "I'm Selling",
     lenderButton: "Connect With Cesar",
     statOne: "Bilingual Support",
     statTwo: "Buying & Selling",
@@ -74,17 +74,17 @@ const t = {
     teamText:
       "A welcoming team ready to help you move with confidence, clarity, and support from start to finish.",
     ernestinaTitle: "Action Team Lead",
-    cesarTitle: "Loan Officer | Fairway Home Mortgage",
+    cesarTitle: "Loan Officer | Edge Home Finance",
     nmls: "NMLS 2744833",
     preferredTitle: "Preferred Lending Support",
     preferredText:
       "Cesar Rendon is available to help buyers understand financing options, prepare for pre-approval, and take the next step with confidence.",
     helpTitle: "How can we help?",
     helpText:
-      "Choose the option that best fits your next step. We’ll review your information and follow up soon.",
+      "Choose the option that best fits your next step. We'll review your information and follow up soon.",
     buyerCardTitle: "Ready to Buy?",
     buyerCardText:
-      "Tell us what you’re looking for and we’ll help you take the next step with confidence.",
+      "Tell us what you're looking for and we'll help you take the next step with confidence.",
     sellerCardTitle: "Thinking of Selling?",
     sellerCardText:
       "Connect with support, guidance, and a clear plan for your next move.",
@@ -112,7 +112,7 @@ const t = {
     spanish: "Spanish",
     both: "Either / Both",
     consent:
-      "By entering your contact information, you are providing express written consent for Fairway Independent Mortgage Corporation to contact you at the email and number you provided via telephone, mobile device, automated means like autodialing, text SMS/MMS and pre-recorded messages, even if you are registered on a corporate, state, or federal Do Not Call list. You are also acknowledging and agreeing to our terms of service and privacy policy. Consent is not required to use our services.",
+      "I agree to be contacted by The Action Team and its preferred lender by phone, text, or email regarding my inquiry. Message and data rates may apply. I can reply STOP to opt out.",
     submitBuyer: "Send Buyer Request",
     submitSeller: "Send Seller Request",
     submitting: "Sending...",
@@ -123,7 +123,7 @@ const t = {
     footerText:
       "The Action Team and preferred lending support are here to help make your next move simple and stress-free.",
     licensing:
-      "For licensing information, go to www.nmlsconsumeraccess.org. Equal Housing Opportunity. This site is not a loan approval or commitment to lend.",
+      "For licensing information, go to [www.nmlsconsumeraccess.org](https://www.nmlsconsumeraccess.org). Equal Housing Opportunity. This site is not a loan approval or commitment to lend.",
   },
   es: {
     brand: "TheActionTeam",
@@ -147,7 +147,7 @@ const t = {
     teamText:
       "Un equipo listo para ayudarte con confianza, claridad y apoyo de principio a fin.",
     ernestinaTitle: "Líder de The Action Team",
-    cesarTitle: "Oficial de Préstamos | Fairway Home Mortgage",
+    cesarTitle: "Oficial de Préstamos | Edge Home Finance",
     nmls: "NMLS 2744833",
     preferredTitle: "Apoyo de Financiamiento Preferido",
     preferredText:
@@ -185,7 +185,7 @@ const t = {
     spanish: "Español",
     both: "Cualquiera / Ambos",
     consent:
-      "Al ingresar su información de contacto, usted otorga su consentimiento expreso por escrito para que Fairway Independent Mortgage Corporation lo contacte al correo electrónico y número que proporcionó, por teléfono, dispositivo móvil, medios automatizados como marcación automática, mensajes de texto SMS/MMS y mensajes pregrabados, incluso si está registrado en una lista de No Llamar corporativa, estatal o federal. También reconoce y acepta nuestros términos de servicio y política de privacidad. El consentimiento no es necesario para utilizar nuestros servicios.",
+      "Acepto ser contactado por The Action Team y su prestamista preferido por teléfono, mensaje de texto o correo electrónico sobre mi solicitud. Pueden aplicar cargos por mensajes y datos. Puedo responder STOP para dejar de recibir mensajes.",
     submitBuyer: "Enviar Solicitud de Compra",
     submitSeller: "Enviar Solicitud de Venta",
     submitting: "Enviando...",
@@ -196,7 +196,7 @@ const t = {
     footerText:
       "The Action Team y el apoyo de financiamiento preferido están aquí para ayudarte a que tu próximo paso sea simple y sin estrés.",
     licensing:
-      "Para información de licencias, visita www.nmlsconsumeraccess.org. Igualdad de Oportunidad de Vivienda. Este sitio no representa una aprobación de préstamo ni un compromiso de prestar.",
+      "Para información de licencias, visita [www.nmlsconsumeraccess.org](https://www.nmlsconsumeraccess.org). Igualdad de Oportunidad de Vivienda. Este sitio no representa una aprobación de préstamo ni un compromiso de prestar.",
   },
 };
 
@@ -297,6 +297,7 @@ export default function Home() {
 
           <nav className="hidden items-center gap-6 text-sm font-bold text-gray-700 md:flex">
             <a href="#team" className="hover:text-red-700">{copy.navTeam}</a>
+            <a href="#featured-listings" className="hover:text-red-700">Listings</a>
             <a href="#reviews" className="hover:text-red-700">Reviews</a>
             <button onClick={() => scrollToForm("buyer")} className="hover:text-red-700">{copy.navBuy}</button>
             <button onClick={() => scrollToForm("seller")} className="hover:text-red-700">{copy.navSell}</button>
@@ -366,7 +367,7 @@ export default function Home() {
           <div className="relative">
             <div className="absolute -right-4 -top-4 h-24 w-24 rounded-full bg-red-200 blur-2xl" />
             <div className="relative overflow-hidden rounded-[2rem] border-8 border-white bg-white shadow-soft">
-              <img src="/images/action-team-promo.jpg" alt="Ernestina B. Preciado — The Action Team, RE/MAX 10" className="h-auto w-full object-contain" />
+              <img src="/images/ernestina-hero.jpg" alt="Ernestina Preciado — The Preciado Action Team, RE/MAX Chairman's Club" className="h-auto w-full object-contain" />
             </div>
           </div>
         </div>
@@ -380,37 +381,152 @@ export default function Home() {
             <p className="mt-4 text-lg leading-8 text-gray-600">{copy.teamText}</p>
           </div>
 
-          <div className="mt-12 grid gap-8 lg:grid-cols-2">
-            <article className="overflow-hidden rounded-[2rem] border border-red-100 bg-white shadow-soft">
-              <div className="h-auto bg-red-50 sm:h-[430px]">
-                <img src="/images/action-team-photo.jpg" alt="Ernestina Preciado and The Action Team" className="h-auto w-full object-contain sm:h-full sm:object-cover" />
+          <div className="mt-12 grid gap-8 lg:grid-cols-1">
+            <article className="mx-auto w-full max-w-4xl overflow-hidden rounded-[2rem] border border-red-100 bg-white shadow-soft">
+              <div className="grid md:grid-cols-[1.1fr_1fr]">
+                <div className="h-[320px] bg-red-50 md:h-auto">
+                  <img src="/images/action-team-photo.jpg" alt="Ernestina Preciado and The Action Team" className="h-full w-full object-cover" />
+                </div>
+                <div className="p-8 md:p-10">
+                  <p className="text-xs font-black uppercase tracking-[0.2em] text-red-700">Team Leader</p>
+                  <h3 className="mt-2 text-3xl font-black text-gray-950">Ernestina Preciado</h3>
+                  <p className="mt-2 text-lg font-bold text-red-700">{copy.ernestinaTitle}</p>
+                  <a href="tel:7082033333" className="mt-5 inline-flex rounded-full bg-red-700 px-5 py-3 font-black text-white hover:bg-red-800">
+                    708-203-3333
+                  </a>
+                  <p className="mt-3">
+                    <a href="mailto:topbrokertina@gmail.com" className="font-bold text-red-700 hover:text-red-800">topbrokertina@gmail.com</a>
+                  </p>
+                </div>
               </div>
-              <div className="p-8">
-                <h3 className="text-3xl font-black text-gray-950">Ernestina Preciado</h3>
-                <p className="mt-2 text-lg font-bold text-red-700">{copy.ernestinaTitle}</p>
-                <a href="tel:7082033333" className="mt-4 inline-flex rounded-full bg-red-700 px-5 py-3 font-black text-white hover:bg-red-800">
-                  708-203-3333
-                </a>
-                <p className="mt-3">
-                  <a href="mailto:topbrokertina@gmail.com" className="font-bold text-red-700 hover:text-red-800">topbrokertina@gmail.com</a>
-                </p>
+            </article>
+          </div>
+
+          <div className="mx-auto mt-10 max-w-4xl">
+            <p className="text-center text-xs font-black uppercase tracking-[0.2em] text-gray-500">Action Team Members</p>
+            <div className="mt-5 grid gap-6 sm:grid-cols-2">
+              <article className="overflow-hidden rounded-[1.5rem] border border-red-100 bg-white shadow-soft">
+                <div className="h-[320px] overflow-hidden bg-red-50">
+                  <img src="/images/alleandra-pinkston.jpg" alt="Alleandra Pinkston" className="h-full w-full object-cover scale-[1.35]" style={{ objectPosition: "center 35%" }} />
+                </div>
+                <div className="p-6 text-center">
+                  <h3 className="text-xl font-black text-gray-950">Alleandra Pinkston</h3>
+                  <p className="mt-1 text-sm font-bold text-red-700">Action Team Member</p>
+                </div>
+              </article>
+
+              <article className="overflow-hidden rounded-[1.5rem] border border-red-100 bg-white shadow-soft">
+                <div className="h-[320px] overflow-hidden bg-red-50">
+                  <img src="/images/kassandra-yousef.jpg" alt="Kassandra Yousef" className="h-full w-full object-cover" style={{ objectPosition: "center 5%" }} />
+                </div>
+                <div className="p-6 text-center">
+                  <h3 className="text-xl font-black text-gray-950">Kassandra Yousef</h3>
+                  <p className="mt-1 text-sm font-bold text-red-700">Action Team Member</p>
+                </div>
+              </article>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="featured-listings" className="bg-white px-4 py-20 sm:px-6 lg:px-8 lg:py-28">
+        <div className="mx-auto max-w-7xl">
+          <div className="mx-auto max-w-3xl text-center">
+            <p className="text-sm font-black uppercase tracking-[0.2em] text-red-700">Featured Listings</p>
+            <h2 className="mt-3 text-4xl font-black tracking-tight text-gray-950 sm:text-5xl">A selection of recent listings</h2>
+            <p className="mt-4 text-lg leading-8 text-gray-600">Across Chicagoland and the south suburbs.</p>
+          </div>
+
+          {/* Hero — active listing */}
+          <div className="mt-14 overflow-hidden rounded-[2rem] border border-gray-200 bg-white shadow-soft">
+            <div className="grid lg:grid-cols-[1.4fr_1fr]">
+              <div className="h-[360px] overflow-hidden lg:h-auto">
+                <img src="/images/listings/lockwood-oak-lawn.webp" alt="10745 Lockwood Ave, Oak Lawn, IL — currently listed" className="image-cover transition duration-700 hover:scale-105" />
+              </div>
+              <div className="flex flex-col justify-center p-8 lg:p-12">
+                <div className="flex items-center gap-2">
+                  <span className="inline-flex h-2 w-2 rounded-full bg-yellow-500"></span>
+                  <p className="text-xs font-black uppercase tracking-[0.2em] text-yellow-700">Currently Listed · Under Contract</p>
+                </div>
+                <h3 className="mt-4 text-3xl font-black text-gray-950">10745 Lockwood Ave</h3>
+                <p className="mt-1 text-lg font-bold text-gray-600">Oak Lawn, IL 60453</p>
+                <p className="mt-5 text-4xl font-black text-gray-950">$629,000</p>
+                <p className="mt-4 text-base text-gray-700">4 bed · 3.5 bath · 3,178 sqft · 2-car garage</p>
+              </div>
+            </div>
+          </div>
+
+          {/* Sold grid */}
+          <div className="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+            <article className="overflow-hidden rounded-[1.5rem] border border-gray-200 bg-white shadow-soft">
+              <div className="h-[240px] overflow-hidden">
+                <img src="/images/listings/western-beecher.webp" alt="Sold listing in Beecher, IL" className="image-cover transition duration-700 hover:scale-105" />
+              </div>
+              <div className="p-6">
+                <p className="text-xs font-black uppercase tracking-[0.2em] text-red-700">Sold · 2026</p>
+                <h3 className="mt-3 text-xl font-black text-gray-950">Beecher, IL</h3>
+                <p className="mt-3 text-sm text-gray-600">3 bed · 2.5 bath · 2,700 sqft · 5-acre lot</p>
+                <p className="mt-3 text-2xl font-black text-gray-950">$420,000</p>
               </div>
             </article>
 
-            <article className="overflow-hidden rounded-[2rem] border border-red-100 bg-white shadow-soft">
-              <div className="h-[430px] bg-red-50">
-                <img src="/images/cesar-rendon.jpg" alt="Cesar Rendon, preferred lender" className="image-cover" style={{ objectPosition: "center 15%" }} />
+            <article className="overflow-hidden rounded-[1.5rem] border border-gray-200 bg-white shadow-soft">
+              <div className="h-[240px] overflow-hidden">
+                <img src="/images/listings/major-chicago.webp" alt="Sold listing in Chicago, IL" className="image-cover transition duration-700 hover:scale-105" />
               </div>
-              <div className="p-8">
-                <h3 className="text-3xl font-black text-gray-950">Cesar Rendon</h3>
-                <p className="mt-2 text-lg font-bold text-red-700">{copy.cesarTitle}</p>
-                <p className="mt-1 text-base font-bold text-gray-600">{copy.nmls}</p>
-                <a href="tel:3123208009" className="mt-4 inline-flex rounded-full bg-red-700 px-5 py-3 font-black text-white hover:bg-red-800">
-                  312-320-8009
-                </a>
-                <p className="mt-3">
-                  <a href="mailto:cesar.rendon@fairwaymc.com" className="font-bold text-red-700 hover:text-red-800">cesar.rendon@fairwaymc.com</a>
-                </p>
+              <div className="p-6">
+                <p className="text-xs font-black uppercase tracking-[0.2em] text-red-700">Sold · 2025</p>
+                <h3 className="mt-3 text-xl font-black text-gray-950">Chicago, IL</h3>
+                <p className="mt-3 text-sm text-gray-600">3 bed · 1.5 bath · 1,152 sqft</p>
+                <p className="mt-3 text-2xl font-black text-gray-950">$400,000</p>
+              </div>
+            </article>
+
+            <article className="overflow-hidden rounded-[1.5rem] border border-gray-200 bg-white shadow-soft">
+              <div className="h-[240px] overflow-hidden">
+                <img src="/images/listings/artesian-chicago.webp" alt="Sold listing in Chicago, IL" className="image-cover transition duration-700 hover:scale-105" />
+              </div>
+              <div className="p-6">
+                <p className="text-xs font-black uppercase tracking-[0.2em] text-red-700">Sold · 2025</p>
+                <h3 className="mt-3 text-xl font-black text-gray-950">Chicago, IL</h3>
+                <p className="mt-3 text-sm text-gray-600">4 bed · 2.5 bath · 3,500 sqft</p>
+                <p className="mt-3 text-2xl font-black text-gray-950">$369,900</p>
+              </div>
+            </article>
+
+            <article className="overflow-hidden rounded-[1.5rem] border border-gray-200 bg-white shadow-soft">
+              <div className="h-[240px] overflow-hidden">
+                <img src="/images/listings/oketo-bridgeview.webp" alt="Sold listing in Bridgeview, IL" className="image-cover transition duration-700 hover:scale-105" />
+              </div>
+              <div className="p-6">
+                <p className="text-xs font-black uppercase tracking-[0.2em] text-red-700">Sold · 2025</p>
+                <h3 className="mt-3 text-xl font-black text-gray-950">Bridgeview, IL</h3>
+                <p className="mt-3 text-sm text-gray-600">3 bed · 2 bath · 1,221 sqft</p>
+                <p className="mt-3 text-2xl font-black text-gray-950">$350,000</p>
+              </div>
+            </article>
+
+            <article className="overflow-hidden rounded-[1.5rem] border border-gray-200 bg-white shadow-soft">
+              <div className="h-[240px] overflow-hidden">
+                <img src="/images/listings/laramie-burbank.webp" alt="Sold listing in Burbank, IL" className="image-cover transition duration-700 hover:scale-105" />
+              </div>
+              <div className="p-6">
+                <p className="text-xs font-black uppercase tracking-[0.2em] text-red-700">Sold · 2025</p>
+                <h3 className="mt-3 text-xl font-black text-gray-950">Burbank, IL</h3>
+                <p className="mt-3 text-sm text-gray-600">4 bed · 1 bath · 1,200 sqft</p>
+                <p className="mt-3 text-2xl font-black text-gray-950">$307,500</p>
+              </div>
+            </article>
+
+            <article className="overflow-hidden rounded-[1.5rem] border border-gray-200 bg-white shadow-soft">
+              <div className="h-[240px] overflow-hidden">
+                <img src="/images/listings/wherry-orland-park.webp" alt="Sold listing in Orland Park, IL" className="image-cover transition duration-700 hover:scale-105" />
+              </div>
+              <div className="p-6">
+                <p className="text-xs font-black uppercase tracking-[0.2em] text-red-700">Sold · 2024</p>
+                <h3 className="mt-3 text-xl font-black text-gray-950">Orland Park, IL</h3>
+                <p className="mt-3 text-sm text-gray-600">2 bed · 2.5 bath · 1,300 sqft</p>
+                <p className="mt-3 text-2xl font-black text-gray-950">$264,000</p>
               </div>
             </article>
           </div>
@@ -445,8 +561,25 @@ export default function Home() {
 
       <section className="red-gradient px-4 py-16 text-white sm:px-6 lg:px-8">
         <div className="mx-auto grid max-w-7xl items-center gap-10 lg:grid-cols-[0.9fr_1.1fr]">
-          <div className="rounded-[2rem] bg-white p-8 shadow-soft">
-            <img src="/images/fairway-home-nmls-logo.png" alt="Fairway Home Mortgage NMLS" className="mx-auto max-h-28 w-auto object-contain" />
+          <div className="overflow-hidden rounded-[2rem] bg-white shadow-soft">
+            <div className="h-[280px] bg-red-50">
+              <img src="/images/cesar-rendon.jpg" alt="Cesar Rendon, preferred lender" className="image-cover" style={{ objectPosition: "center 15%" }} />
+            </div>
+            <div className="p-6 text-center">
+              <p className="text-xs font-black uppercase tracking-[0.2em] text-red-700">Preferred Lender</p>
+              <h3 className="mt-2 text-2xl font-black text-gray-950">Cesar Rendon</h3>
+              <p className="mt-1 text-sm font-bold text-gray-700">{copy.cesarTitle}</p>
+              <p className="text-xs font-bold text-gray-500">{copy.nmls}</p>
+              <div className="mt-4 flex flex-col items-center gap-2">
+                <a href="tel:3123208009" className="rounded-full bg-red-700 px-5 py-2.5 text-sm font-black text-white hover:bg-red-800">
+                  312-320-8009
+                </a>
+                <a href="mailto:cesar.rendon@edgehomefinance.com" className="text-xs font-bold text-red-700 hover:text-red-800">cesar.rendon@edgehomefinance.com</a>
+              </div>
+              <div className="mt-5 border-t border-gray-100 pt-4">
+                <img src="/images/edge-home-finance-logo.png" alt="Edge Home Finance" className="mx-auto max-h-10 w-auto object-contain" />
+              </div>
+            </div>
           </div>
           <div>
             <h2 className="text-4xl font-black tracking-tight sm:text-5xl">{copy.preferredTitle}</h2>
@@ -635,7 +768,7 @@ export default function Home() {
               <span className="flex items-center rounded-xl bg-black px-4 py-3">
                 <img src="/images/remax10-logo.png" alt="RE/MAX 10" className="h-9 w-auto object-contain" />
               </span>
-              <img src="/images/fairway-home-nmls-logo.png" alt="Fairway Home Mortgage NMLS" className="max-h-14 w-auto object-contain" />
+              <img src="/images/edge-home-finance-logo.png" alt="Edge Home Finance" className="max-h-14 w-auto object-contain" />
               <img src="/images/equal-housing-opportunity.png" alt="Equal Housing Opportunity" className="h-14 w-14 object-contain" />
               <a href="https://www.nmlsconsumeraccess.org/EntityDetails.aspx/company/2289" target="_blank" rel="noopener noreferrer" aria-label="NMLS Consumer Access">
                 <img src="/images/nmls-consumer-access.png" alt="NMLS Consumer Access" className="h-14 w-auto object-contain" />
@@ -648,7 +781,7 @@ export default function Home() {
               </p>
               <p>
                 <strong>Cesar Rendon</strong> | {copy.cesarTitle} | NMLS 2744833 | <a href="tel:3123208009" className="font-bold text-red-700">312-320-8009</a><br />
-                <a href="mailto:cesar.rendon@fairwaymc.com" className="font-bold text-red-700">cesar.rendon@fairwaymc.com</a>
+                <a href="mailto:cesar.rendon@edgehomefinance.com" className="font-bold text-red-700">cesar.rendon@edgehomefinance.com</a>
               </p>
               <p>{copy.licensing}</p>
               <p className="text-xs text-gray-500">Each Office Is Independently Owned and Operated.</p>
@@ -658,25 +791,31 @@ export default function Home() {
 
         <div className="mx-auto mt-10 max-w-7xl space-y-4 border-t border-gray-200 pt-6">
           <div className="flex flex-wrap items-center gap-x-5 gap-y-2 text-xs font-bold text-gray-600">
-            <a href="https://www.nmlsconsumeraccess.org/EntityDetails.aspx/company/2289" target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 text-red-700 underline hover:text-red-800">
+            {/* TODO: replace with Edge Home Finance NMLS Consumer Access entity URL */}
+            <a href="https://www.nmlsconsumeraccess.org" target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 text-red-700 underline hover:text-red-800">
               NMLS Consumer Access
             </a>
             <span className="text-gray-300">|</span>
-            <a href="https://www.fairway.com/legal/privacy-policy" target="_blank" rel="noopener noreferrer" className="text-red-700 underline hover:text-red-800">Privacy Policy</a>
+            {/* TODO: replace with Edge Home Finance Privacy Policy URL */}
+            <a href="#" className="text-red-700 underline hover:text-red-800">Privacy Policy</a>
             <span className="text-gray-300">|</span>
-            <a href="https://www.fairway.com/legal/terms-of-use" target="_blank" rel="noopener noreferrer" className="text-red-700 underline hover:text-red-800">Terms of Use</a>
+            {/* TODO: replace with Edge Home Finance Terms of Use URL */}
+            <a href="#" className="text-red-700 underline hover:text-red-800">Terms of Use</a>
           </div>
 
           <p className="text-xs leading-5 text-gray-500">
-            Complaints may be directed to: <a href="tel:8776990353" className="text-red-700 underline hover:text-red-800">(877) 699-0353</a> or email us: <a href="mailto:customerservice@fairwaymc.com" className="text-red-700 underline hover:text-red-800">customerservice@fairwaymc.com</a>.
+            {/* TODO: replace with Edge Home Finance customer service phone and email */}
+            Complaints may be directed to: [Edge customer service phone] or email us: [Edge customer service email].
           </p>
 
           <p className="text-xs leading-5 text-gray-500">
-            Licensed In: IL &mdash; <a href="https://www.fairway.com/legal/legal-disclosures" target="_blank" rel="noopener noreferrer" className="text-red-700 underline hover:text-red-800">Legal Disclosures</a>
+            {/* TODO: confirm list of states Cesar Rendon (NMLS 2744833) is licensed in, and update Legal Disclosures link to Edge's URL */}
+            Licensed In: IL &mdash; <a href="#" className="text-red-700 underline hover:text-red-800">Legal Disclosures</a>
           </p>
 
           <p className="text-xs leading-5 text-gray-500">
-            *Eligibility subject to program stipulations, qualifying factors, applicable income and debt-to-income (DTI) restrictions, and property limits. Fairway Independent Mortgage Corporation doing business as Fairway Home Mortgage. NMLS#2289. <a href="https://www.nmlsconsumeraccess.org/EntityDetails.aspx/company/2289" target="_blank" rel="noopener noreferrer" className="underline hover:text-gray-700">www.nmlsconsumeraccess.org</a> 4750 S. Biltmore Lane, Madison, WI 53718, 1-866-912-4800. All rights reserved. Fairway is not affiliated with any government agencies. This is not an offer to enter into an agreement. Not all customers will qualify. Information, rates and programs are subject to change without notice. All products are subject to credit and property approval. Other restrictions and limitations may apply. Equal Housing Opportunity.
+            {/* TODO: replace this paragraph with Edge Home Finance's official corporate disclosure language (NMLS#, corporate address, equal housing statement, etc.). The structure of this paragraph is preserved for layout; the wording must come from Edge compliance. */}
+            Cesar Rendon | NMLS 2744833 | Loan Officer at Edge Home Finance LLC. Edge Home Finance LLC NMLS [pending]. [Pending: Edge corporate address and phone]. This is not an offer to enter into an agreement. Not all applicants will qualify. Information, rates, and programs are subject to change without notice. All products are subject to credit and property approval. Other restrictions and limitations may apply. Equal Housing Opportunity.
           </p>
         </div>
       </footer>
