@@ -66,7 +66,7 @@ const t = {
       "Buy, sell, or explore your options with a trusted real estate team and preferred lending support by your side.",
     buyerButton: "I’m Buying",
     sellerButton: "I’m Selling",
-    lenderButton: "Connect With Cesar",
+    lenderButton: "Connect With Tina",
     statOne: "Bilingual Support",
     statTwo: "Buying & Selling",
     statThree: "Preferred Lender",
